@@ -47,7 +47,12 @@ RAMPS = ("gate", "instrument", "none")
 STATUSES = ("community", "lab-verified", "draft")
 CONNECTION = {"read_termination": str, "write_termination": str, "baud_rate": int, "data_bits": int,
               "stop_bits": (int, float), "parity": str, "timeout_ms": int, "query_delay": (int, float),
-              "write_only": bool, "echo": bool, "ack": str, "set_reply": str}
+              "write_only": bool, "echo": bool, "ack": str, "set_reply": str,
+              "framing": str,          # data bits, parity and stop bits as manuals write them: "8N1", "7O1"
+              "error_reply": str,      # over ZeroMQ: a regex for a reply that is the instrument's error
+              "greeting_lines": int,   # lines an instrument sends as a connection opens (the AMI 430's LAN port)
+              "enq": bool}             # Pfeiffer's protocol: each command acknowledged, its reply sent on ENQ
+NET_DENY = ("System", "Microsoft", "Windows", "Mono", "Python", "clr", "Internal", "MS", "Accessibility")
 VAR_NAME = re.compile(r"^[a-z][a-z0-9_]{0,30}$")
 VAR_VALUE = re.compile(r"^[A-Za-z0-9_.+-]{1,40}$")
 LIB_DENY = {"os", "sys", "subprocess", "shutil", "builtins", "importlib", "runpy", "ctypes", "socket", "pathlib",
@@ -298,7 +303,8 @@ def check_card(where: str, card: Dict[str, Any], p: Problems) -> None:
             p.error(where, "vars.%s: a default of letters, digits and . _ + - is required" % name)
         else:
             values[str(name)] = str(default)
-    commands = json.dumps({k: v for k, v in card.items() if k != "vars"})
+    # a technique's commands name its own parameters ({start}, {stop}): Kelvin checks those with the technique
+    commands = json.dumps({k: v for k, v in card.items() if k not in ("vars", "techniques")})
     used = set(re.findall(r"\{([a-z_][a-z0-9_]*)\}", commands)) - {"value", "address"}
     for name in sorted(used - set(values)):
         p.error(where, "the commands use {%s}, which vars does not declare" % name)
@@ -311,7 +317,11 @@ def check_card(where: str, card: Dict[str, Any], p: Problems) -> None:
         check_param(where, str(name), spec, params, p)
 
     identify = card.get("identify") or {}
-    check_identify(where, identify, p)
+    # Kelvin fills the card's vars in before it reads it: an identity with {controller} (an SMC100's 1VE) is matched
+    # with each var's default
+    filled = {k: re.sub(r"\{([a-z_][a-z0-9_]*)\}", lambda m: values.get(m.group(1), m.group(0)), v)
+              if isinstance(v, str) else v for k, v in identify.items()} if isinstance(identify, dict) else identify
+    check_identify(where, filled, p)
     check_usb(where, identify, p)
     for key, value in (card.get("connection") or {}).items():
         kind = CONNECTION.get(key)
@@ -463,8 +473,19 @@ def check_library(where: str, lib: Any, p: Problems) -> None:
     if not isinstance(lib, dict):
         p.error(where, "library must be a mapping")
         return
-    if bool(lib.get("module")) == bool(lib.get("dll")):
-        p.error(where, "library names either module (a Python module) or dll (a DLL file)")
+    if len([k for k in ("module", "dll", "assembly", "com") if lib.get(k)]) != 1:
+        p.error(where, "library names one of module (a Python module), dll (a DLL file), assembly (a .NET assembly, "
+                       "with its type) or com (a COM object's ProgID)")
+    if lib.get("assembly"):
+        files = lib["assembly"] if isinstance(lib["assembly"], list) else [lib["assembly"]]
+        if not all(isinstance(f, str) and re.match(r"^[A-Za-z0-9_.+-]+\.dll$", f, re.I) for f in files):
+            p.error(where, "library.assembly must be the .NET assembly's file name, or a list of them")
+        typ = str(lib.get("type") or "")
+        if not re.match(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$", typ) or typ.split(".")[0] in NET_DENY:
+            p.error(where, "library.type must be the full name of the maker's .NET class, e.g. "
+                           "Thorlabs.MotionControl.KCube.DCServoCLI.KCubeDCServo")
+    if lib.get("com") is not None and not re.match(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+){1,3}$", str(lib["com"])):
+        p.error(where, "library.com must be the COM object's ProgID, as the maker's documentation gives it")
     if lib.get("module"):
         mod = str(lib["module"])
         if not all(re.match(r"^[A-Za-z][A-Za-z0-9_]*$", part) for part in mod.split(".")) or mod.split(".")[0] in LIB_DENY:
