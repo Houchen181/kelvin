@@ -8,8 +8,8 @@ kind: laser
 interfaces: [rs-232, usb]
 control: text
 links:
-  - title: Chameleon Ultra product page
-    url: https://www.coherent.com/lasers/oscillators/chameleon-ultra
+  - title: Chameleon Ti:sapphire lasers (Coherent product page)
+    url: https://www.coherent.com/industrial/lasers/ultrafast-lasers/ultrafast-lasers-oscillators/chameleon-ti-sapphire.html
   - title: Chameleon Discovery series product page
     url: https://www.coherent.com/lasers/oscillators/chameleon-discovery-series
   - title: Chameleon Ultra / Ultra II / Vision / Vision-S customer course (lists customer RS-232 operation)

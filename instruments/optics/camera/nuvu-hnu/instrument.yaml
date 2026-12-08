@@ -14,8 +14,6 @@ links:
     url: https://www.nuvucameras.com/products/hnu-128/
   - title: HNü 1024 product page
     url: https://www.nuvucameras.com/products/hnu-1024/
-  - title: HNü 512 data sheet
-    url: https://www.nuvucameras.com/wp-content/uploads/nuvucameras_hnu512v3.4.7-3.pdf
 software:
   - name: NüPixel
     kind: vendor-software

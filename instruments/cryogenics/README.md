@@ -47,7 +47,7 @@ Temperature control, cryostats and dilution refrigerators, compressors, vacuum, 
 | Instrument | Card | Talks over | Manual |
 |---|---|---|---|
 | [AMI Model 1700 liquid level instrument](level-meter/ami-1700) | no card | LAN, RS-232 | [manual](https://www.americanmagnetics.com/support/manuals/Model1700-Rev6.pdf) |
-| [Cryomagnetics LM-510 liquid cryogen level monitor](level-meter/cryomagnetics-lm-510) | no card | USB, LAN, GPIB, RS-232 | [manual](https://cryomagnetics.com/wp-content/uploads/2022/05/LM_510_Rev1_3.pdf) |
+| [Cryomagnetics LM-510 liquid cryogen level monitor](level-meter/cryomagnetics-lm-510) | no card | USB, LAN, GPIB, RS-232 | [manual](https://xdevs.com/doc/_Metrology/_Quantum_standards/Cryomagnetics%20Model%20LM-510%20Liquid%20Cryogen%20Level%20Monitor%20User%20Manual.pdf) |
 | [Oxford Instruments ILM200 helium level meter](level-meter/oxford-ilm200) | no card | RS-232 | [support](https://qd-oxford.com/services/legacy_product_support.html) |
 
 ## Heating and cooling stages

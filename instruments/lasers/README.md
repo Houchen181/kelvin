@@ -9,7 +9,7 @@ CW, tunable and ultrafast lasers, parametric sources, combs, diode controllers, 
 | Instrument | Card | Talks over | Manual |
 |---|---|---|---|
 | [Azurlight Systems ALS fiber lasers and amplifiers](laser/azurlight-als) | no card | analog | [support](https://azurlight-systems.com/high-power-fiber-lasers-low-noise-single-mode-single-frequency/) |
-| [Coherent Chameleon Ultra / Discovery ultrafast Ti:sapphire lasers](laser/coherent-chameleon) | no card | RS-232, USB | [support](https://www.coherent.com/lasers/oscillators/chameleon-ultra) |
+| [Coherent Chameleon Ultra / Discovery ultrafast Ti:sapphire lasers](laser/coherent-chameleon) | no card | RS-232, USB | [support](https://www.coherent.com/industrial/lasers/ultrafast-lasers/ultrafast-lasers-oscillators/chameleon-ti-sapphire.html) |
 | [Coherent COMPexPro excimer lasers (COMPex series)](laser/coherent-compex) | no card |  | [support](https://www.coherent.com/lasers/excimer/compex) |
 | [Coherent Mephisto NPRO lasers](laser/coherent-mephisto) | no card |  | [support](https://www.coherent.com/lasers/cw-solid-state/mephisto) |
 | [Coherent OBIS LX/LS lasers](laser/coherent-obis) | [community](laser/coherent-obis/card.yaml) | USB, RS-232 | [manual](https://www.coherent.com/content/dam/coherent/site/en/resources/manuals/lasers/obis-lx-ls-operators-manual.pdf) |
