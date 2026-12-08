@@ -1,0 +1,16 @@
+schema: 1
+id: attocube/attodry-enspire
+maker: attocube
+model: attoDRY2100e
+name: attocube attoDRY cryostat run from the eNSPIRE controller (attoDRY2100e, attoDRY2100XL)
+covers: [attoDRY2100XL]
+kind: cryostat
+interfaces: [lan]
+control: web-api
+card: card.yaml
+links:
+  - title: attocube eNSPIRE, the control platform of the attoDRY cryostats (product page)
+    url: https://www.attocube.com/en/products/cryostats/enspire
+notes:
+  - Run from attocube's eNSPIRE controller, with its WebApp in a browser. Kelvin talks to it over its JSON-RPC interface on TCP port 9090, at jsonrpc://<the controller's IP address>:9090, the address its WebApp opens at. An older attoDRY with a touch screen and attoDRYLib.dll is attocube/attodry.
+  - attocube publishes no manual of this interface. The card is a draft written from a public client of it, not yet checked on a cryostat.

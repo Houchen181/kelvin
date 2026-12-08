@@ -23,6 +23,7 @@ Temperature control, cryostats and dilution refrigerators, compressors, vacuum, 
 | Instrument | Card | Talks over | Manual |
 |---|---|---|---|
 | [attocube attoDRY closed-cycle cryostats](cryostat/attocube-attodry) | [draft](cryostat/attocube-attodry/card.yaml) | USB |  |
+| [attocube attoDRY cryostat run from the eNSPIRE controller (attoDRY2100e, attoDRY2100XL)](cryostat/attocube-attodry-enspire) | [draft](cryostat/attocube-attodry-enspire/card.yaml) | LAN | [support](https://www.attocube.com/en/products/cryostats/enspire) |
 | [Montana Instruments Cryostation s-series closed-cycle optical cryostat](cryostat/montana-cryostation) | no card | LAN | [manual](https://cdn.prod.website-files.com/6118466f5c775b56d53d49e9/695d7ffcee2d9010efc7f5a4_4100-1-DOC002_1.2%20(User%20Manual%20-%20Cryostation%20s-series%20-%20SHI%20Configuration%20MI75%20VCM).pdf) |
 | [Quantum Design PPMS, DynaCool, VersaLab and MPMS3 through MultiVu](cryostat/qd-multivu) | [community](cryostat/qd-multivu/card.yaml) | LAN | [manual](https://qdusa.com/siteDocs/appNotes/1070-220.pdf) |
 | [Quantum Design OptiCool magneto-optical cryostat](cryostat/qd-opticool) | no card | LAN | [manual](https://qdusa.com/siteDocs/appNotes/1070-220.pdf) |
@@ -66,7 +67,7 @@ Temperature control, cryostats and dilution refrigerators, compressors, vacuum, 
 
 | Instrument | Card | Talks over | Manual |
 |---|---|---|---|
-| [Pfeiffer Vacuum TPG 361 / TPG 362 SingleGauge / DualGauge vacuum gauge controllers](vacuum-gauge/pfeiffer-tpg36x) | no card | RS-485, USB, LAN | [manual](https://www.shop.buschgroup.com/api/empolis/resource/environment/project1_p/documents/pfeifferSharepointProd/2181-bg5510ben_d.pdf) |
+| [Pfeiffer Vacuum TPG 361 / TPG 362 SingleGauge / DualGauge vacuum gauge controllers](vacuum-gauge/pfeiffer-tpg36x) | [community](vacuum-gauge/pfeiffer-tpg36x/card.yaml) | RS-485, USB, LAN | [manual](https://www.shop.buschgroup.com/api/empolis/resource/environment/project1_p/documents/pfeifferSharepointProd/2181-bg5510ben_d.pdf) |
 
 ## Vacuum pump controllers
 

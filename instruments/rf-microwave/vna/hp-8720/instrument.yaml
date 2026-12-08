@@ -1,0 +1,17 @@
+schema: 1
+id: hp/8720
+maker: Hewlett-Packard (later Agilent)
+model: 8720D
+name: HP/Agilent 8719, 8720 and 8722 network analyzers (D and ES series)
+covers: [8719D, 8722D, 8719ES, 8720ES, 8722ES]
+kind: vna
+interfaces: [gpib]
+control: text
+card: card.yaml
+manuals:
+  - title: HP 8719D/8720D/8722D Network Analyzer Programmer's Guide (an archived copy at xDevs)
+    url: https://xdevs.com/doc/HP_Agilent_Keysight/HP%208719D,%2020D,%2022D%20PROG.pdf
+    covers: 'Chapter 1: HP-IB programming and the command reference (the ES series answers the same commands)'
+    access: public
+notes:
+  - GPIB only, e.g. GPIB0::16::INSTR, with HP's own command mnemonics; it answers IDN? (without the *). A trace comes as a line per point (FORM4).

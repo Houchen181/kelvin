@@ -1,0 +1,23 @@
+schema: 1
+id: princeton/lightfield
+maker: Teledyne Princeton Instruments
+model: LightField
+name: Teledyne Princeton Instruments cameras and spectrographs through LightField
+kind: spectrometer
+interfaces: [usb, lan]
+control: library
+card: card.yaml
+links:
+  - title: LightField (Teledyne Vision Solutions product page)
+    url: https://www.teledynevisionsolutions.com/products/lightfield/
+software:
+  - name: LightField (licensed; its full install brings the Add-in and Automation SDK)
+    kind: vendor-software
+    url: https://www.teledynevisionsolutions.com/products/lightfield/
+  - name: pythonnet (Python for LightField's .NET automation interface)
+    kind: python-driver
+    ref: clr
+    url: https://github.com/pythonnet/pythonnet
+notes:
+  - Kelvin runs LightField through its .NET automation interface, at lightfield://<the experiment saved in LightField> (lightfield:// keeps the one LightField opens). The LightField Add-ins and Automation Programming Manual comes with LightField, in the Add-in and Automation SDK folder its full install creates.
+  - It drives the camera (PyLoN, PIXIS, ProEM, BLAZE, KURO) and the spectrograph (IsoPlane, SpectraPro, HRS) together; princeton/picam reaches a camera directly, through PICam.

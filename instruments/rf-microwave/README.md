@@ -22,8 +22,10 @@ Signal generators, network and spectrum analyzers, acousto-optic drivers and qub
 | Instrument | Card | Talks over | Manual |
 |---|---|---|---|
 | [Copper Mountain 2-port USB VNAs (S5048, S5065, M5180 and similar) via the S2VNA software](vna/copper-mountain-s2vna) | no card | USB, LAN | [manual](https://coppermountaintech.com/wp-content/uploads/2025/04/S2VNA-Operating-and-Programming-Manual.pdf) |
+| [HP/Agilent 8719, 8720 and 8722 network analyzers (D and ES series)](vna/hp-8720) | [community](vna/hp-8720/card.yaml) | GPIB | [manual](https://xdevs.com/doc/HP_Agilent_Keysight/HP%208719D,%2020D,%2022D%20PROG.pdf) |
 | [Keysight E5071C ENA vector network analyzer](vna/keysight-e5071c) | no card | GPIB, USB-TMC, LAN | [manual](https://helpfiles.keysight.com/csg/e5071c/programming/remote_control/remote_control.htm) |
 | [Keysight E5080B ENA vector network analyzer](vna/keysight-e5080b) | no card | GPIB, USB-TMC, LAN | [manual](https://helpfiles.keysight.com/csg/e5080b/Programming/Programming_Guide.htm) |
+| [Keysight PNA-family network analyzers (PNA, PNA-L, PNA-X, E5080, P50xx, M98xx)](vna/keysight-pna) | [community](vna/keysight-pna/card.yaml) | LAN, GPIB | [manual](https://helpfiles.keysight.com/csg/N52xxB/Programming/GP-IB_Command_Finder/Calculate/MeasureDATA.htm) |
 | [Rohde & Schwarz ZNB vector network analyzer](vna/rs-znb) | no card | GPIB, USB-TMC, LAN | [manual](https://www.rohde-schwarz.com/webhelp/ZNB_HTML_UserManual_en/ZNB_HTML_UserManual_en.htm) |
 
 ## Spectrum and signal analyzers

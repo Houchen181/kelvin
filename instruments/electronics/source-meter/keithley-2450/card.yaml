@@ -27,6 +27,25 @@ parameters:
     max_rate: 10
     ramp_step: 0.05
     description: Source voltage. The 2460/2461 reach ±100 V and the 2470 ±1100 V; set lab limits.
+    source_range: { param: V_range, auto: V_autorange, steps: [0.02, 0.2, 2, 20, 200] }
+    current_limit: compliance_I
+  V_range:
+    label: Source range
+    kind: measure
+    unit: V
+    set: ":SOURce:VOLTage:RANGe {value}"
+    get: ":SOURce:VOLTage:RANGe?"
+    limits: [0.02, 200]
+    default: 20
+    description: The source's output range. Kelvin changes it only while V is at 0, and fixes it just above a mounted device's limit.
+  V_autorange:
+    label: Source autorange
+    kind: measure
+    type: bool
+    set: ":SOURce:VOLTage:RANGe:AUTO {value}"
+    get: ":SOURce:VOLTage:RANGe:AUTO?"
+    default: on
+    description: Lets the source pick its own range. A range change under bias can glitch the output, so a mounted device's protection keeps it off.
   compliance_I:
     label: Current limit
     applies_when: output
@@ -62,6 +81,57 @@ parameters:
 
 display:
   headline: I
+
+# hardware-timed sweeps on the 2450's own clock, into its reading buffer (SCPI linear sweeps): a 2450-EC is a
+# potentiostat. Set nplc to 0.01 in the plan's setup for scans faster than about 10 mV/s: each point's measurement
+# adds NPLC/60 s to its step, which slows the scan.
+techniques:
+  cv:
+    label: Cyclic voltammetry
+    description: The potential steps from start to vertex and back, cycles times, at rate; the current at each step goes to the reading buffer.
+    parameters:
+      start:  { unit: V, drive: V, label: Start and end potential }
+      vertex: { unit: V, drive: V, label: Vertex potential }
+      rate:   { unit: V/s, rate_of: V, limits: [1.0e-4, 10], default: 0.05, label: Scan rate }
+      step:   { unit: V, limits: [1.0e-4, 0.05], default: 0.002, label: Potential step }
+      cycles: { type: int, limits: [1, 100], default: 1, label: Cycles }
+    let:
+      delay: "step / rate"
+    duration: "cycles * 2 * abs(vertex - start) / rate"
+    arm:
+      - ':TRACe:CLEar "defbuffer1"'
+      - ':SOURce:SWEep:VOLTage:LINear:STEP {start}, {vertex}, {step}, {delay}, {cycles}, BEST, OFF, ON, "defbuffer1"'
+    trigger: [":INITiate"]
+    wait: "*OPC?"
+    count: ':TRACe:ACTual? "defbuffer1"'
+    fetch:
+      E: { get: ':TRACe:DATA? 1, {n}, "defbuffer1", SOURce', unit: V, label: Potential }
+      I: { get: ':TRACe:DATA? 1, {n}, "defbuffer1", READing', unit: A, label: Current }
+      t: { get: ':TRACe:DATA? 1, {n}, "defbuffer1", RELative', unit: s, label: Time }
+    x: E
+    abort: [":ABORt"]
+  lsv:
+    label: Linear sweep voltammetry
+    description: One sweep of the potential from start to stop at rate; the current at each step goes to the reading buffer.
+    parameters:
+      start: { unit: V, drive: V, label: Start potential }
+      stop:  { unit: V, drive: V, label: End potential }
+      rate:  { unit: V/s, rate_of: V, limits: [1.0e-4, 10], default: 0.05, label: Scan rate }
+      step:  { unit: V, limits: [1.0e-4, 0.05], default: 0.002, label: Potential step }
+    let:
+      delay: "step / rate"
+    duration: "abs(stop - start) / rate"
+    arm:
+      - ':TRACe:CLEar "defbuffer1"'
+      - ':SOURce:SWEep:VOLTage:LINear:STEP {start}, {stop}, {step}, {delay}, 1, BEST, OFF, OFF, "defbuffer1"'
+    trigger: [":INITiate"]
+    wait: "*OPC?"
+    count: ':TRACe:ACTual? "defbuffer1"'
+    fetch:
+      E: { get: ':TRACe:DATA? 1, {n}, "defbuffer1", SOURce', unit: V, label: Potential }
+      I: { get: ':TRACe:DATA? 1, {n}, "defbuffer1", READing', unit: A, label: Current }
+    x: E
+    abort: [":ABORt"]
 
 health:
   - query: "*IDN?"

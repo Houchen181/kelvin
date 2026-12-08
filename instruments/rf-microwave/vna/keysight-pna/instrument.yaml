@@ -1,0 +1,16 @@
+schema: 1
+id: keysight/pna
+maker: Keysight
+model: PNA
+name: Keysight PNA-family network analyzers (PNA, PNA-L, PNA-X, E5080, P50xx, M98xx)
+kind: vna
+interfaces: [lan, gpib]
+control: scpi
+card: card.yaml
+manuals:
+  - title: 'PNA help: SCPI command finder, CALCulate:MEASure:DATA'
+    url: https://helpfiles.keysight.com/csg/N52xxB/Programming/GP-IB_Command_Finder/Calculate/MeasureDATA.htm
+    covers: Reading a measurement's data, with the CALCulate:MEASure, SENSe, SOURce and FORMat commands the card uses
+    access: public
+notes:
+  - LAN (HiSLIP, TCPIP0::<host>::hislip0::INSTR, or VXI-11, TCPIP0::<host>::inst0::INSTR) or GPIB. The frequency and power ranges depend on the model and its options. The E5080B also has an entry of its own (keysight/e5080b), with its programming help.

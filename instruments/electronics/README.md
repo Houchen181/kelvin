@@ -28,7 +28,7 @@ Sources, meters, lock-ins, preamplifiers, generators and data acquisition, the c
 
 | Instrument | Card | Talks over | Manual |
 |---|---|---|---|
-| [Keithley 6221 AC and DC current source](current-source/keithley-6221) | no card | GPIB, RS-232, LAN | [manual](https://download.tek.com/manual/622x-901-01%20(C%20-%20Oct%202008)(Ref).pdf) |
+| [Keithley 6221 AC and DC current source](current-source/keithley-6221) | [community](current-source/keithley-6221/card.yaml) | GPIB, RS-232, LAN | [manual](https://download.tek.com/manual/622x-901-01%20(C%20-%20Oct%202008)(Ref).pdf) |
 
 ## Digital multimeters
 

@@ -7,9 +7,7 @@ covers: ['6220']
 kind: current-source
 interfaces: [gpib, rs-232, lan]
 control: scpi
-identify:
-  idn: ^KEITHLEY INSTRUMENTS INC\.,\s*MODEL 622[01],
-  example: KEITHLEY INSTRUMENTS INC.,MODEL 6221,1234567,D03  /700x
+card: card.yaml
 manuals:
   - title: Model 6220 DC Current Source / Model 6221 AC and DC Current Source Reference Manual (622x-901-01 Rev. C, Oct 2008)
     url: https://download.tek.com/manual/622x-901-01%20(C%20-%20Oct%202008)(Ref).pdf

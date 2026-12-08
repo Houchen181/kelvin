@@ -7,6 +7,7 @@ covers: [TDC001]
 kind: motion-stage
 interfaces: [usb]
 control: library
+card: card.yaml
 software:
   - name: pylablib Thorlabs Kinesis/APT driver
     kind: python-driver

@@ -1,0 +1,25 @@
+schema: 1
+id: generic/usb-camera
+maker: Any maker (UVC)
+model: USB video camera
+name: USB video camera (webcam, microscope or inspection camera; UVC)
+kind: camera
+interfaces: [usb]
+control: library
+card: card.yaml
+manuals:
+  - title: OpenCV VideoCapture class reference
+    url: https://docs.opencv.org/4.x/d8/dfe/classcv_1_1VideoCapture.html
+    covers: Opening a camera by its index, reading frames, and getting and setting its properties
+    access: public
+  - title: OpenCV video I/O flags (VideoCaptureProperties)
+    url: https://docs.opencv.org/4.x/d4/d15/group__videoio__flags__base.html
+    covers: CAP_PROP_EXPOSURE, CAP_PROP_GAIN, CAP_PROP_BRIGHTNESS, CAP_PROP_FRAME_WIDTH and CAP_PROP_FRAME_HEIGHT
+    access: public
+software:
+  - name: opencv-python-headless (OpenCV for Python)
+    kind: python-driver
+    ref: cv2.VideoCapture
+    url: https://pypi.org/project/opencv-python-headless/
+notes:
+  - Any camera the operating system lists as a video device (USB Video Class). Address uvc://<index>, uvc://0 for the first camera Windows or macOS lists. Exposure and gain are in the camera driver's own units; close other programs that use the camera first.

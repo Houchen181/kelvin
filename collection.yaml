@@ -201,7 +201,7 @@ controls:
 kelvin:
   cards_folder: ~/Kelvin/cards
   bundled:
-    version: 0.3.24
+    version: 0.3.55
     cards:
       - ami/430
       - andor/ccd
@@ -210,26 +210,36 @@ kelvin:
       - attocube/anc300
       - attocube/anc350
       - attocube/attodry
+      - attocube/attodry-enspire
       - basler/camera
       - coherent/obis
+      - generic/genicam-camera
+      - generic/usb-camera
+      - hinds/pem200
+      - hp/8720
       - keithley/2182a
       - keithley/2400
       - keithley/2450
+      - keithley/6221
       - keysight/33500b
       - keysight/34465a
       - keysight/b2900
       - keysight/n5183b
+      - keysight/pna
       - lakeshore/336
       - lakeshore/350
       - lakeshore/625
       - lightcon/pharos
       - m2/solstis
       - moglabs/xrf
+      - newport/smc100
       - ni/daqmx
       - novatech/409b
       - ocean/spectrometer
       - oxford/mercury-itc
+      - pfeiffer/tpg36x
       - pi/gcs-piezo
+      - princeton/lightfield
       - princeton/picam
       - princeton/spectrapro
       - qd/multivu
@@ -246,6 +256,7 @@ kelvin:
       - swabian/pulse-streamer
       - swabian/time-tagger
       - thorlabs/itc4000
+      - thorlabs/kdc101
       - thorlabs/mdt69xa
       - thorlabs/pm100
       - toptica/dlc-pro

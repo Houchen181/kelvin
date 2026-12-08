@@ -7,6 +7,7 @@ covers: [SMC100PP]
 kind: motion-stage
 interfaces: [rs-232, rs-485, usb]
 control: text
+card: card.yaml
 manuals:
   - title: SMC100CC & SMC100PP User's Manual (EDH0206En2062, 09/26)
     url: https://api.p1.mks.com/medias/sys_master/resources/hec/h2b/10211813294110/SMC100CC_and_SMC100PP_-_User_Manual/SMC100CC-and-SMC100PP-User-Manual.pdf

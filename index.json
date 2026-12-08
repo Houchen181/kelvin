@@ -3,8 +3,8 @@
  "name": "Kelvin instrument collection",
  "repository": "https://github.com/Houchen181/kelvin",
  "counts": {
-  "instruments": 281,
-  "cards": 50,
+  "instruments": 287,
+  "cards": 60,
   "experiments": 29,
   "labs": 10
  },
@@ -145,7 +145,7 @@
     {
      "id": "vna",
      "title": "Vector network analyzers",
-     "count": 4
+     "count": 6
     },
     {
      "id": "spectrum-analyzer",
@@ -183,7 +183,7 @@
      "count": 2
     }
    ],
-   "count": 29
+   "count": 31
   },
   {
    "id": "timing",
@@ -274,7 +274,7 @@
     {
      "id": "spectrometer",
      "title": "Spectrometers",
-     "count": 2
+     "count": 3
     },
     {
      "id": "monochromator",
@@ -289,7 +289,7 @@
     {
      "id": "camera",
      "title": "Scientific cameras",
-     "count": 8
+     "count": 10
     },
     {
      "id": "photodetector",
@@ -342,7 +342,7 @@
      "count": 3
     }
    ],
-   "count": 41
+   "count": 44
   },
   {
    "id": "quantum-optics",
@@ -403,7 +403,7 @@
     {
      "id": "cryostat",
      "title": "Cryostat systems",
-     "count": 4
+     "count": 5
     },
     {
      "id": "dilution-refrigerator",
@@ -456,7 +456,7 @@
      "count": 1
     }
    ],
-   "count": 36
+   "count": 37
   },
   {
    "id": "magnets",
@@ -635,7 +635,7 @@
  "kelvin": {
   "cards_folder": "~/Kelvin/cards",
   "bundled": {
-   "version": "0.3.24",
+   "version": "0.3.55",
    "cards": [
     "ami/430",
     "andor/ccd",
@@ -644,26 +644,36 @@
     "attocube/anc300",
     "attocube/anc350",
     "attocube/attodry",
+    "attocube/attodry-enspire",
     "basler/camera",
     "coherent/obis",
+    "generic/genicam-camera",
+    "generic/usb-camera",
+    "hinds/pem200",
+    "hp/8720",
     "keithley/2182a",
     "keithley/2400",
     "keithley/2450",
+    "keithley/6221",
     "keysight/33500b",
     "keysight/34465a",
     "keysight/b2900",
     "keysight/n5183b",
+    "keysight/pna",
     "lakeshore/336",
     "lakeshore/350",
     "lakeshore/625",
     "lightcon/pharos",
     "m2/solstis",
     "moglabs/xrf",
+    "newport/smc100",
     "ni/daqmx",
     "novatech/409b",
     "ocean/spectrometer",
     "oxford/mercury-itc",
+    "pfeiffer/tpg36x",
     "pi/gcs-piezo",
+    "princeton/lightfield",
     "princeton/picam",
     "princeton/spectrapro",
     "qd/multivu",
@@ -680,6 +690,7 @@
     "swabian/pulse-streamer",
     "swabian/time-tagger",
     "thorlabs/itc4000",
+    "thorlabs/kdc101",
     "thorlabs/mdt69xa",
     "thorlabs/pm100",
     "toptica/dlc-pro",
@@ -866,7 +877,7 @@
    "usb": [],
    "card": {
     "path": "instruments/cryogenics/cryostat/attocube-attodry/card.yaml",
-    "sha256": "2196a1b05ce043484e05cb768e53b49e1a291172944c6524ee074df61f3895e1",
+    "sha256": "c2965b985635ae78172e987ba4750d51b24eec50c5c22e48e1f3368cf7e432c9",
     "status": "draft",
     "kelvin_file": "attocube_attodry.yaml",
     "model": "attocube attoDRY1100 / 2100 / 800 cryostat (attoDRYLib)"
@@ -885,6 +896,52 @@
     "ultrafast-nonlinear/shg-rotational-anisotropy"
    ],
    "path": "instruments/cryogenics/cryostat/attocube-attodry"
+  },
+  {
+   "id": "attocube/attodry-enspire",
+   "maker": "attocube",
+   "model": "attoDRY2100e",
+   "name": "attocube attoDRY cryostat run from the eNSPIRE controller (attoDRY2100e, attoDRY2100XL)",
+   "covers": [
+    "attoDRY2100XL"
+   ],
+   "kind": "cryostat",
+   "category": "cryogenics",
+   "categories": [
+    "cryogenics"
+   ],
+   "interfaces": [
+    "lan"
+   ],
+   "control": "web-api",
+   "identify": {
+    "idn": "^attocube,\\s*atto\\s*DRY",
+    "example": "attocube,attoDRY2100XL,<serial number>,<firmware>"
+   },
+   "usb": [],
+   "card": {
+    "path": "instruments/cryogenics/cryostat/attocube-attodry-enspire/card.yaml",
+    "sha256": "a8d65a4c7a84edf365b62871d0721f1583d9644abebea9f126ab0ab39f3ad0a4",
+    "status": "draft",
+    "kelvin_file": "attocube_attodry-enspire.yaml",
+    "model": "attocube attoDRY2100e / 2100XL cryostat (eNSPIRE controller)"
+   },
+   "manuals": [],
+   "links": [
+    {
+     "title": "attocube eNSPIRE, the control platform of the attoDRY cryostats (product page)",
+     "url": "https://www.attocube.com/en/products/cryostats/enspire"
+    }
+   ],
+   "software": [],
+   "examples": [],
+   "notes": [
+    "Run from attocube's eNSPIRE controller, with its WebApp in a browser. Kelvin talks to it over its JSON-RPC interface on TCP port 9090, at jsonrpc://<the controller's IP address>:9090, the address its WebApp opens at. An older attoDRY with a touch screen and attoDRYLib.dll is attocube/attodry.",
+    "attocube publishes no manual of this interface. The card is a draft written from a public client of it, not yet checked on a cryostat."
+   ],
+   "verified": [],
+   "experiments": [],
+   "path": "instruments/cryogenics/cryostat/attocube-attodry-enspire"
   },
   {
    "id": "montana/cryostation",
@@ -995,7 +1052,7 @@
    "usb": [],
    "card": {
     "path": "instruments/cryogenics/cryostat/qd-multivu/card.yaml",
-    "sha256": "d3ad3e29fd4e80cab835a0eb93fc3c296aec1cb02b8c2b4e5691f131c85c69fb",
+    "sha256": "8b4b5e6e8051633115902abf3d9217b6b3296b41b858235f1c0de16314d44315",
     "status": "community",
     "kelvin_file": "qd_multivu.yaml",
     "model": "Quantum Design PPMS / DynaCool / VersaLab / MPMS3 (MultiVu)"
@@ -1910,7 +1967,7 @@
    "usb": [],
    "card": {
     "path": "instruments/cryogenics/temperature-controller/lakeshore-336/card.yaml",
-    "sha256": "a788e1f18ae8c60698fb220505d5b7841648660491e8ebb143c694f61c99cac1",
+    "sha256": "29f27578a8ea462f2131bc7e97a86020feaebd58228710c2ab20cba567adb6bf",
     "status": "community",
     "kelvin_file": "lakeshore_336.yaml",
     "model": "Lake Shore 335 / 336 cryogenic temperature controller (loop 1)"
@@ -2038,7 +2095,7 @@
    "usb": [],
    "card": {
     "path": "instruments/cryogenics/temperature-controller/lakeshore-350/card.yaml",
-    "sha256": "afc24a892094fdc09818e1b03dd3e95fb822c314b963edb938e530dcef227615",
+    "sha256": "e7698f4e007cb03f5131d82c955e832457df38f6b5ca486b50656f63d721a4f3",
     "status": "community",
     "kelvin_file": "lakeshore_350.yaml",
     "model": "Lake Shore 350 cryogenic temperature controller (loop 1)"
@@ -2142,7 +2199,7 @@
    "usb": [],
    "card": {
     "path": "instruments/cryogenics/temperature-controller/oxford-mercury-itc/card.yaml",
-    "sha256": "ed9b4224519535eedff7b67615139319be3f58e3b91f7c34fd254da68b3f95f9",
+    "sha256": "7c6a65be0fdff21953f190d7a524097277d6417095ca03ff55c4c0bcf94d544f",
     "status": "community",
     "kelvin_file": "oxford_mercury-itc.yaml",
     "model": "Oxford Instruments Mercury iTC temperature controller"
@@ -2248,9 +2305,19 @@
     "lan"
    ],
    "control": "text",
-   "identify": null,
+   "identify": {
+    "idn": "^TPG ?36[12],",
+    "example": "TPG362,PTG28290,44990000,010100,010100",
+    "query": "AYT"
+   },
    "usb": [],
-   "card": null,
+   "card": {
+    "path": "instruments/cryogenics/vacuum-gauge/pfeiffer-tpg36x/card.yaml",
+    "sha256": "7a3e75d52dc4ef758631ff635b8f879503994293379c0d1aa6fd1a64860e5658",
+    "status": "community",
+    "kelvin_file": "pfeiffer_tpg36x.yaml",
+    "model": "Pfeiffer Vacuum TPG 361 / TPG 362 SingleGauge / DualGauge controller"
+   },
    "manuals": [
     {
      "title": "TPG 361 / TPG 362 Communication Protocol (BG 5510 BEN/D, 2018-08)",
@@ -2565,7 +2632,7 @@
    "usb": [],
    "card": {
     "path": "instruments/electronics/awg/qick-rfsoc/card.yaml",
-    "sha256": "97f0cc28a8267eb8f2736e7270fe613b6d69089595a667fc33806490073e3a82",
+    "sha256": "41fc06ef117748a8b9c47bce22b807727d58b19aa57fad943fbfdf1e1ff68f26",
     "status": "community",
     "kelvin_file": "qick_rfsoc.yaml",
     "model": "RFSoC board running QICK (ZCU111, ZCU216, RFSoC 4x2, QICK box)"
@@ -3023,11 +3090,17 @@
    ],
    "control": "scpi",
    "identify": {
-    "idn": "^KEITHLEY INSTRUMENTS INC\\.,\\s*MODEL 622[01],",
-    "example": "KEITHLEY INSTRUMENTS INC.,MODEL 6221,1234567,D03  /700x"
+    "idn": "^KEITHLEY INSTRUMENTS INC\\.?,\\s*MODEL 6221,",
+    "example": "KEITHLEY INSTRUMENTS INC.,MODEL 6221,4123960,D04  /700x "
    },
    "usb": [],
-   "card": null,
+   "card": {
+    "path": "instruments/electronics/current-source/keithley-6221/card.yaml",
+    "sha256": "1fd984f56325d60c1c60b2287fa1aec4be4c80ad73dd049caa32934b5d813b1d",
+    "status": "community",
+    "kelvin_file": "keithley_6221.yaml",
+    "model": "Keithley 6221 AC and DC current source"
+   },
    "manuals": [
     {
      "title": "Model 6220 DC Current Source / Model 6221 AC and DC Current Source Reference Manual (622x-901-01 Rev. C, Oct 2008)",
@@ -3108,7 +3181,7 @@
    "usb": [],
    "card": {
     "path": "instruments/electronics/daq/ni-daqmx/card.yaml",
-    "sha256": "500f2f11199052fe39d832d9fbde04ddd52d4e692364b97b160527f97d7c5692",
+    "sha256": "e27e1852cb76d12f9de6fd84ff7493166250e1a76cec5b7fa3d3edeb2f700bb1",
     "status": "community",
     "kelvin_file": "ni_daqmx.yaml",
     "model": "National Instruments DAQ card (USB-600x, USB-62xx, PCIe/PXIe-63xx, cDAQ) through NI-DAQmx"
@@ -4046,7 +4119,7 @@
    "usb": [],
    "card": {
     "path": "instruments/electronics/lock-in/srs-sr830/card.yaml",
-    "sha256": "6bbeb53a57f563f2547fca42c9a3f2737aac34eca1331778da5a0433da5535b2",
+    "sha256": "d1629f95b1ad31a2d5ba96cef2863ab583e239551332c5733cdfabff9ae09e1c",
     "status": "community",
     "kelvin_file": "srs_sr830.yaml",
     "model": "Stanford Research SR830 / SR810 lock-in amplifier"
@@ -4229,7 +4302,7 @@
    "usb": [],
    "card": {
     "path": "instruments/electronics/lock-in/srs-sr860/card.yaml",
-    "sha256": "aa2510f3c7377dccf2e52c9974d31bf5a5655c7391f59292dad1d2db64ae19fc",
+    "sha256": "d9f9fcd87aad8b65e57bf1a6ddee44340b1f6b332f800b73d1e587bbf4a0a9f3",
     "status": "community",
     "kelvin_file": "srs_sr860.yaml",
     "model": "Stanford Research SR860 / SR865 lock-in amplifier"
@@ -4462,7 +4535,7 @@
    "usb": [],
    "card": {
     "path": "instruments/electronics/lock-in/zhinst-mfli/card.yaml",
-    "sha256": "a890540308cbc2634ec816ace6263e2968bdcb88c0aec9c738ec696c9dc27814",
+    "sha256": "b767912bee05daf460e6f1d52b82d36414df15e4bec99a4037b43876e5a5ffd1",
     "status": "community",
     "kelvin_file": "zhinst_mfli.yaml",
     "model": "Zurich Instruments MFLI lock-in amplifier (LabOne)"
@@ -6472,7 +6545,7 @@
    "usb": [],
    "card": {
     "path": "instruments/electronics/source-meter/keithley-2400/card.yaml",
-    "sha256": "2bf16e40ad88832013e06daf4fbf5dbf3545ae5d1d40a8292b173ac838f50de2",
+    "sha256": "bf94e04350cecad3330ce7302bbbb8b6e18b6f6b14579a3d68ffd83c44f3dcad",
     "status": "community",
     "kelvin_file": "keithley_2400.yaml",
     "model": "Keithley 2400-series SourceMeter (2400, 2401, 2410, 2420, 2425, 2430, 2440)"
@@ -6542,7 +6615,7 @@
    "usb": [],
    "card": {
     "path": "instruments/electronics/source-meter/keithley-2450/card.yaml",
-    "sha256": "775b1ffbaaec254ff4c6c840f61152eca5ec5daf0260894e6f40e58b9a0c24cd",
+    "sha256": "373aab0e03d234225c1732494163fa0173723da99f50279af811f45021bf54bd",
     "status": "community",
     "kelvin_file": "keithley_2450.yaml",
     "model": "Keithley 2450 / 2460 / 2461 / 2470 SourceMeter (SCPI command set)"
@@ -6774,7 +6847,7 @@
    "usb": [],
    "card": {
     "path": "instruments/electronics/source-meter/keysight-b2900/card.yaml",
-    "sha256": "14eacd71efb1d16aef584864e37dedfa7535bba96251ca297d125450226e043d",
+    "sha256": "772e485a77283d230a3b524805fd3c1ae15efdc58294620ef0173da1799612e6",
     "status": "community",
     "kelvin_file": "keysight_b2900.yaml",
     "model": "Keysight B2900 Precision Source/Measure Unit (B2901/2/11/12, channel 1)"
@@ -7157,7 +7230,7 @@
    "usb": [],
    "card": {
     "path": "instruments/electronics/voltage-source/yokogawa-gs200/card.yaml",
-    "sha256": "13e667e5f08fe407780d13461dc0435849ed522432e0442ac7d672fe8ed4b71b",
+    "sha256": "887d1888cf00097a22ea4ba99a7c77d561904edd30b5d2a9719f92fb3957d572",
     "status": "community",
     "kelvin_file": "yokogawa_gs200.yaml",
     "model": "Yokogawa GS200 / GS210 DC voltage source (voltage mode)"
@@ -8995,7 +9068,7 @@
    "usb": [],
    "card": {
     "path": "instruments/magnets/magnet-supply/ami-430/card.yaml",
-    "sha256": "38bed7b2e32402f0ff5ca72269fd9c05e0c871d310398da891d2406f67fc9775",
+    "sha256": "b105725a2ea2db07bca45ed8cf0af6c2fae367d21e5233cd806f45786f9713f4",
     "status": "community",
     "kelvin_file": "ami_430.yaml",
     "model": "American Magnetics Model 430 power supply programmer"
@@ -10469,9 +10542,19 @@
     "usb"
    ],
    "control": "text",
-   "identify": null,
+   "identify": {
+    "idn": "^{controller}VE\\s*SMC",
+    "example": "1VE SMC_CC - Controller-driver version 3. 0. 0",
+    "query": "{controller}VE"
+   },
    "usb": [],
-   "card": null,
+   "card": {
+    "path": "instruments/motion/motion-stage/newport-smc100/card.yaml",
+    "sha256": "aeeccfea9b09f55dab41d9182fb4cc35144e994390636d3f1fffb75f735bd6a7",
+    "status": "community",
+    "kelvin_file": "newport_smc100.yaml",
+    "model": "Newport SMC100CC / SMC100PP single-axis motion controller"
+   },
    "manuals": [
     {
      "title": "SMC100CC & SMC100PP User's Manual (EDH0206En2062, 09/26)",
@@ -10775,9 +10858,18 @@
     "usb"
    ],
    "control": "library",
-   "identify": null,
+   "identify": {
+    "idn": "^Thorlabs,\\s*(Thorlabs\\s+)?KDC101\\b",
+    "example": "Thorlabs,KDC101,27000001"
+   },
    "usb": [],
-   "card": null,
+   "card": {
+    "path": "instruments/motion/motion-stage/thorlabs-kdc101/card.yaml",
+    "sha256": "3cf9496f88ac07b7b61a1d8ce6a1f5e148a7fbfa649ec21141fea580591844da",
+    "status": "draft",
+    "kelvin_file": "thorlabs_kdc101.yaml",
+    "model": "Thorlabs KDC101 K-Cube brushed DC servo motor controller (Kinesis)"
+   },
    "manuals": [],
    "links": [],
    "software": [
@@ -10911,13 +11003,14 @@
    ],
    "control": "text",
    "identify": {
-    "idn": "^attocube,ANC300",
-    "example": "attocube,ANC300,ANC300B-C-1234"
+    "idn": "^attocube ANC300",
+    "example": "attocube ANC300 controller version 1.1.0-1304 2013-10-17 08:16",
+    "query": "ver"
    },
    "usb": [],
    "card": {
     "path": "instruments/motion/positioner/attocube-anc300/card.yaml",
-    "sha256": "56059cea1d0ddb5f937a4e4ec2386fa81f84c85b15406dd51edf5e89ba4b8371",
+    "sha256": "8d532080a1fd0ef52c0eff4dd9daf01b206c97a57af8bc10651548e085ed40d6",
     "status": "community",
     "kelvin_file": "attocube_anc300.yaml",
     "model": "attocube ANC300 piezo positioner and scanner controller (one axis per lab entry)"
@@ -10974,7 +11067,7 @@
    "usb": [],
    "card": {
     "path": "instruments/motion/positioner/attocube-anc350/card.yaml",
-    "sha256": "ad1170c488663875926e15cf6e811c135bf84bba5efdf74e10dfff8f1c50e25f",
+    "sha256": "2d625b7f3d7eae9adb5c0af2fb2d1f75c79671b3acf7fa801eace287d66a721a",
     "status": "community",
     "kelvin_file": "attocube_anc350.yaml",
     "model": "attocube ANC350 closed-loop positioner controller (one axis per lab entry)"
@@ -11385,7 +11478,7 @@
    "usb": [],
    "card": {
     "path": "instruments/optics/camera/andor-ccd/card.yaml",
-    "sha256": "10225938174b5831e296cd62b3218c02b5d63a792152b0bd0da868ed13a48990",
+    "sha256": "0ec7783a0b72b2fbb380e249fb07703dd0138de32897c7b52eabbabd93740e81",
     "status": "draft",
     "kelvin_file": "andor_ccd.yaml",
     "model": "Andor CCD / EMCCD camera (iXon, Newton, iDus, Luca, Clara) through Andor SDK2"
@@ -11490,7 +11583,7 @@
    "usb": [],
    "card": {
     "path": "instruments/optics/camera/basler-camera/card.yaml",
-    "sha256": "f38012d56a0bfa49a683e068189125ce9900933e68b7ea91477b96adddc74dcd",
+    "sha256": "234d8e206aee7b4987585140f5fd62ebf9bc41f738d9c1e7e6c6802903f46bfb",
     "status": "community",
     "kelvin_file": "basler_camera.yaml",
     "model": "Basler camera (ace, dart, boost, pulse...) through pylon"
@@ -11521,6 +11614,119 @@
    "verified": [],
    "experiments": [],
    "path": "instruments/optics/camera/basler-camera"
+  },
+  {
+   "id": "generic/genicam-camera",
+   "maker": "Any maker (GenICam)",
+   "model": "GenICam camera",
+   "name": "GenICam machine-vision camera (Teledyne FLIR, Allied Vision, IDS, The Imaging Source, Lucid and others)",
+   "covers": [],
+   "kind": "camera",
+   "category": "optics",
+   "categories": [
+    "optics"
+   ],
+   "interfaces": [
+    "usb",
+    "lan"
+   ],
+   "control": "library",
+   "identify": null,
+   "usb": [],
+   "card": {
+    "path": "instruments/optics/camera/generic-genicam-camera/card.yaml",
+    "sha256": "2436d8f209d80f629b23b402db79fa5d5969359276db8501bbe10cd031748088",
+    "status": "community",
+    "kelvin_file": "generic_genicam-camera.yaml",
+    "model": "GenICam camera (Teledyne FLIR, Allied Vision, IDS, The Imaging Source, Lucid and other industrial cameras)"
+   },
+   "manuals": [
+    {
+     "title": "GenICam Standard Features Naming Convention (SFNC) 2.7",
+     "url": "https://www.emva.org/wp-content/uploads/GenICam_SFNC_v2_7.pdf",
+     "covers": "The standard names and units of a camera's features (ExposureTime in µs, Gain in dB, Width, Height, AcquisitionMode, TriggerMode)",
+     "access": "public"
+    }
+   ],
+   "links": [
+    {
+     "title": "EMVA GenICam downloads (the standard's documents)",
+     "url": "https://www.emva.org/standards-technology/genicam/genicam-downloads/"
+    }
+   ],
+   "software": [
+    {
+     "name": "Harvesters (a GenICam consumer for Python, through the camera maker's GenTL producer)",
+     "kind": "python-driver",
+     "ref": "harvesters.core.Harvester",
+     "url": "https://github.com/genicam/harvesters"
+    }
+   ],
+   "examples": [],
+   "notes": [
+    "USB3 Vision and GigE Vision cameras, reached through the GenTL producer (a .cti file) that the camera maker's SDK installs. Address genicam://<serial> (genicam:// for the first camera), with ?cti=<the .cti file> when the SDK doesn't list its producer in GENICAM_GENTL64_PATH. Close the maker's viewer first."
+   ],
+   "verified": [],
+   "experiments": [],
+   "path": "instruments/optics/camera/generic-genicam-camera"
+  },
+  {
+   "id": "generic/usb-camera",
+   "maker": "Any maker (UVC)",
+   "model": "USB video camera",
+   "name": "USB video camera (webcam, microscope or inspection camera; UVC)",
+   "covers": [],
+   "kind": "camera",
+   "category": "optics",
+   "categories": [
+    "optics"
+   ],
+   "interfaces": [
+    "usb"
+   ],
+   "control": "library",
+   "identify": {
+    "idn": "^USB camera,UVC",
+    "example": "USB camera,UVC,0"
+   },
+   "usb": [],
+   "card": {
+    "path": "instruments/optics/camera/generic-usb-camera/card.yaml",
+    "sha256": "8a5ce0fb0634b551d99bde2f5b51aa94fa6aa78cd66f8cd625bb7c98c38d3b03",
+    "status": "community",
+    "kelvin_file": "generic_usb-camera.yaml",
+    "model": "USB video camera (webcam, microscope or inspection camera; UVC)"
+   },
+   "manuals": [
+    {
+     "title": "OpenCV VideoCapture class reference",
+     "url": "https://docs.opencv.org/4.x/d8/dfe/classcv_1_1VideoCapture.html",
+     "covers": "Opening a camera by its index, reading frames, and getting and setting its properties",
+     "access": "public"
+    },
+    {
+     "title": "OpenCV video I/O flags (VideoCaptureProperties)",
+     "url": "https://docs.opencv.org/4.x/d4/d15/group__videoio__flags__base.html",
+     "covers": "CAP_PROP_EXPOSURE, CAP_PROP_GAIN, CAP_PROP_BRIGHTNESS, CAP_PROP_FRAME_WIDTH and CAP_PROP_FRAME_HEIGHT",
+     "access": "public"
+    }
+   ],
+   "links": [],
+   "software": [
+    {
+     "name": "opencv-python-headless (OpenCV for Python)",
+     "kind": "python-driver",
+     "ref": "cv2.VideoCapture",
+     "url": "https://pypi.org/project/opencv-python-headless/"
+    }
+   ],
+   "examples": [],
+   "notes": [
+    "Any camera the operating system lists as a video device (USB Video Class). Address uvc://<index>, uvc://0 for the first camera Windows or macOS lists. Exposure and gain are in the camera driver's own units; close other programs that use the camera first."
+   ],
+   "verified": [],
+   "experiments": [],
+   "path": "instruments/optics/camera/generic-usb-camera"
   },
   {
    "id": "hamamatsu/orca",
@@ -11701,7 +11907,7 @@
    "usb": [],
    "card": {
     "path": "instruments/optics/camera/princeton-picam/card.yaml",
-    "sha256": "4299ecd9680c6a02124ad25e8e0766cfe79e0303d3fc5bb7db9d63994fca7840",
+    "sha256": "069c5143764ec04801e84ce2a693c1b365dd97d07bdcab6233e37971e83e5bb6",
     "status": "community",
     "kelvin_file": "princeton_picam.yaml",
     "model": "Teledyne Princeton Instruments camera through PICam (PyLoN, PIXIS, ProEM, BLAZE, KURO, SOPHIA)"
@@ -12485,14 +12691,14 @@
    ],
    "control": "text",
    "identify": {
-    "idn": "SP-?\\d{3,4}",
+    "idn": "SP-?\\d-?\\d{2,3}",
     "example": "MODEL SP-2558  ok",
     "query": "MODEL"
    },
    "usb": [],
    "card": {
     "path": "instruments/optics/monochromator/princeton-spectrapro/card.yaml",
-    "sha256": "c11cc4192743345337156182b7ae576d71845fcbf89f39ef2fbbf5ea6fd6eadc",
+    "sha256": "095a6a42611f5da4fcb02398b891757e133a0d5bb20a02765aa6bc42b792cd93",
     "status": "community",
     "kelvin_file": "princeton_spectrapro.yaml",
     "model": "Princeton Instruments (Acton) SpectraPro monochromator / spectrograph (SP-2150i, SP-2300i, SP-2500i, SP-2750i)"
@@ -13551,7 +13757,7 @@
    "usb": [],
    "card": {
     "path": "instruments/optics/spectrometer/ocean-spectrometer/card.yaml",
-    "sha256": "caea32a527e12fd729497d4876e258158e04b43e394a338890173e8be3161510",
+    "sha256": "80f64a5e832d9278440538cc9b5afdaf382385cb8d813c4eb8509b3dc1f14ebb",
     "status": "community",
     "kelvin_file": "ocean_spectrometer.yaml",
     "model": "Ocean Insight (Ocean Optics) USB spectrometer (USB2000+, USB4000, Flame, HR4000, QE Pro, Maya...)"
@@ -13573,6 +13779,63 @@
     "optics/reflectance-contrast"
    ],
    "path": "instruments/optics/spectrometer/ocean-spectrometer"
+  },
+  {
+   "id": "princeton/lightfield",
+   "maker": "Teledyne Princeton Instruments",
+   "model": "LightField",
+   "name": "Teledyne Princeton Instruments cameras and spectrographs through LightField",
+   "covers": [],
+   "kind": "spectrometer",
+   "category": "optics",
+   "categories": [
+    "optics"
+   ],
+   "interfaces": [
+    "usb",
+    "lan"
+   ],
+   "control": "library",
+   "identify": {
+    "idn": "^Teledyne Princeton Instruments,LightField,",
+    "example": "Teledyne Princeton Instruments,LightField,PL spectra"
+   },
+   "usb": [],
+   "card": {
+    "path": "instruments/optics/spectrometer/princeton-lightfield/card.yaml",
+    "sha256": "a4b51dbc65523ad51f445356771a4d9da37b962493711a65e41920475d91e443",
+    "status": "community",
+    "kelvin_file": "princeton_lightfield.yaml",
+    "model": "Teledyne Princeton Instruments camera and spectrograph through LightField (PyLoN, PIXIS, ProEM, BLAZE, KURO on an IsoPlane, SpectraPro or HRS)"
+   },
+   "manuals": [],
+   "links": [
+    {
+     "title": "LightField (Teledyne Vision Solutions product page)",
+     "url": "https://www.teledynevisionsolutions.com/products/lightfield/"
+    }
+   ],
+   "software": [
+    {
+     "name": "LightField (licensed; its full install brings the Add-in and Automation SDK)",
+     "kind": "vendor-software",
+     "url": "https://www.teledynevisionsolutions.com/products/lightfield/"
+    },
+    {
+     "name": "pythonnet (Python for LightField's .NET automation interface)",
+     "kind": "python-driver",
+     "ref": "clr",
+     "url": "https://github.com/pythonnet/pythonnet"
+    }
+   ],
+   "examples": [],
+   "notes": [
+    "Kelvin runs LightField through its .NET automation interface, at lightfield://<the experiment saved in LightField> (lightfield:// keeps the one LightField opens). The LightField Add-ins and Automation Programming Manual comes with LightField, in the Add-in and Automation SDK folder its full install creates.",
+    "It drives the camera (PyLoN, PIXIS, ProEM, BLAZE, KURO) and the spectrograph (IsoPlane, SpectraPro, HRS) together; princeton/picam reaches a camera directly, through PICam."
+   ],
+   "verified": [],
+   "experiments": [],
+   "path": "instruments/optics/spectrometer/princeton-lightfield"
   },
   {
    "id": "covesion/oven",
@@ -16109,6 +16372,58 @@
    "path": "instruments/rf-microwave/vna/copper-mountain-s2vna"
   },
   {
+   "id": "hp/8720",
+   "maker": "Hewlett-Packard (later Agilent)",
+   "model": "8720D",
+   "name": "HP/Agilent 8719, 8720 and 8722 network analyzers (D and ES series)",
+   "covers": [
+    "8719D",
+    "8722D",
+    "8719ES",
+    "8720ES",
+    "8722ES"
+   ],
+   "kind": "vna",
+   "category": "rf-microwave",
+   "categories": [
+    "rf-microwave"
+   ],
+   "interfaces": [
+    "gpib"
+   ],
+   "control": "text",
+   "identify": {
+    "idn": "(?i)^\\s*(hewlett[- ]packard|agilent|keysight)[^,]*,\\s*87(19|20|22)(d|es)\\b",
+    "example": "HEWLETT PACKARD,8719ES,0,7.74",
+    "query": "IDN?"
+   },
+   "usb": [],
+   "card": {
+    "path": "instruments/rf-microwave/vna/hp-8720/card.yaml",
+    "sha256": "d1231a429f0b55c625f47fc2bee84c20398d1ffcd268137c352bba9746acd682",
+    "status": "community",
+    "kelvin_file": "hp_8720.yaml",
+    "model": "HP/Agilent 8719, 8720 and 8722 network analyzers (D and ES series)"
+   },
+   "manuals": [
+    {
+     "title": "HP 8719D/8720D/8722D Network Analyzer Programmer's Guide (an archived copy at xDevs)",
+     "url": "https://xdevs.com/doc/HP_Agilent_Keysight/HP%208719D,%2020D,%2022D%20PROG.pdf",
+     "covers": "Chapter 1: HP-IB programming and the command reference (the ES series answers the same commands)",
+     "access": "public"
+    }
+   ],
+   "links": [],
+   "software": [],
+   "examples": [],
+   "notes": [
+    "GPIB only, e.g. GPIB0::16::INSTR, with HP's own command mnemonics; it answers IDN? (without the *). A trace comes as a line per point (FORM4)."
+   ],
+   "verified": [],
+   "experiments": [],
+   "path": "instruments/rf-microwave/vna/hp-8720"
+  },
+  {
    "id": "keysight/e5071c",
    "maker": "Keysight",
    "model": "E5071C",
@@ -16284,6 +16599,52 @@
     "acoustics/saw-transmission"
    ],
    "path": "instruments/rf-microwave/vna/keysight-e5080b"
+  },
+  {
+   "id": "keysight/pna",
+   "maker": "Keysight",
+   "model": "PNA",
+   "name": "Keysight PNA-family network analyzers (PNA, PNA-L, PNA-X, E5080, P50xx, M98xx)",
+   "covers": [],
+   "kind": "vna",
+   "category": "rf-microwave",
+   "categories": [
+    "rf-microwave"
+   ],
+   "interfaces": [
+    "lan",
+    "gpib"
+   ],
+   "control": "scpi",
+   "identify": {
+    "idn": "^(Keysight|Agilent) Technologies,\\s*(N52[2-4][0-9][AB]|E508[01][AB]|E5055A|P50[0-9]{2}[AB]|M98[0-9]{2}A)",
+    "example": "Keysight Technologies,N5227B,MY12345678,A.17.20.05"
+   },
+   "usb": [],
+   "card": {
+    "path": "instruments/rf-microwave/vna/keysight-pna/card.yaml",
+    "sha256": "f3aa9937851e63f629009d9b579c2b60d3731328a4ebce0482ec6b8a5b8f9d1e",
+    "status": "community",
+    "kelvin_file": "keysight_pna.yaml",
+    "model": "Keysight PNA-family network analyzer (PNA, PNA-L, PNA-X, E5080, P50xx, M98xx)"
+   },
+   "manuals": [
+    {
+     "title": "PNA help: SCPI command finder, CALCulate:MEASure:DATA",
+     "url": "https://helpfiles.keysight.com/csg/N52xxB/Programming/GP-IB_Command_Finder/Calculate/MeasureDATA.htm",
+     "covers": "Reading a measurement's data, with the CALCulate:MEASure, SENSe, SOURce and FORMat commands the card uses",
+     "access": "public"
+    }
+   ],
+   "links": [],
+   "software": [],
+   "examples": [],
+   "notes": [
+    "LAN (HiSLIP, TCPIP0::<host>::hislip0::INSTR, or VXI-11, TCPIP0::<host>::inst0::INSTR) or GPIB. The frequency and power ranges depend on the model and its options. The E5080B also has an entry of its own (keysight/e5080b), with its programming help."
+   ],
+   "verified": [],
+   "experiments": [],
+   "path": "instruments/rf-microwave/vna/keysight-pna"
   },
   {
    "id": "rs/znb",
@@ -18034,10 +18395,10 @@
    "usb": [],
    "card": {
     "path": "instruments/timing/photon-counter/swabian-time-tagger/card.yaml",
-    "sha256": "2e996c245c30e38cfb76c361eb628a43bd52160426cdd03f2d1bfcafd57c6087",
+    "sha256": "ac357b445aab26ef2ae8f787244fbca2fe02d6670b5c008690d071e5fada2414",
     "status": "community",
     "kelvin_file": "swabian_time-tagger.yaml",
-    "model": "Swabian Instruments Time Tagger (20, Ultra, X) as a gated photon counter"
+    "model": "Swabian Instruments Time Tagger (20, Ultra, X) as a gated photon counter and for g2"
    },
    "manuals": [
     {
@@ -18239,7 +18600,7 @@
    "usb": [],
    "card": {
     "path": "instruments/timing/pulse-generator/spincore-pulseblaster/card.yaml",
-    "sha256": "357835dfc1ef6e5da7953a28495a902ab6235f1fd1bb1c7b6686fbc698ceb0e6",
+    "sha256": "271cdc9dcd9b5b52ceca897504560f1cc58b63787caa4daa9b50482111c9a7b6",
     "status": "community",
     "kelvin_file": "spincore_pulseblaster.yaml",
     "model": "SpinCore PulseBlaster (ESR-PRO, ESR, PB24)"
@@ -18284,7 +18645,7 @@
    "usb": [],
    "card": {
     "path": "instruments/timing/pulse-generator/swabian-pulse-streamer/card.yaml",
-    "sha256": "a1d0eda47ea21893d65fc9f88c86af1a2165ecfba2666163174100aeb8f4d00a",
+    "sha256": "31e3dfc9097051cad415fd1b21c8f34ca1f63f418fc7d8aa3ca9d8d477bd96a1",
     "status": "community",
     "kelvin_file": "swabian_pulse-streamer.yaml",
     "model": "Swabian Instruments Pulse Streamer 8/2"

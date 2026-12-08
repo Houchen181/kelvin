@@ -17,6 +17,7 @@ Detectors, spectrometers, cameras, modulators, shutters, light shaping and fiber
 |---|---|---|---|
 | [HORIBA iHR320 / iHR550 imaging spectrometers](spectrometer/horiba-ihr) | no card | USB | [manual](https://horiba-python-sdk.readthedocs.io/en/latest/icl_api/) |
 | [Ocean Insight USB spectrometers (Flame, HR, QE Pro, USB2000+)](spectrometer/ocean-spectrometer) | [community](spectrometer/ocean-spectrometer/card.yaml) | USB |  |
+| [Teledyne Princeton Instruments cameras and spectrographs through LightField](spectrometer/princeton-lightfield) | [community](spectrometer/princeton-lightfield/card.yaml) | USB, LAN | [support](https://www.teledynevisionsolutions.com/products/lightfield/) |
 
 ## Monochromators and imaging spectrographs
 
@@ -39,6 +40,8 @@ Detectors, spectrometers, cameras, modulators, shutters, light shaping and fiber
 |---|---|---|---|
 | [Andor CCD and EMCCD cameras (iXon, Newton, iDus)](camera/andor-ccd) | [draft](camera/andor-ccd/card.yaml) | USB, PCIe |  |
 | [Andor sCMOS cameras (Zyla, Neo, Sona, Marana)](camera/andor-scmos) | [draft](camera/andor-scmos/card.yaml) | USB, PCIe |  |
+| [GenICam machine-vision camera (Teledyne FLIR, Allied Vision, IDS, The Imaging Source, Lucid and others)](camera/generic-genicam-camera) | [community](camera/generic-genicam-camera/card.yaml) | USB, LAN | [manual](https://www.emva.org/wp-content/uploads/GenICam_SFNC_v2_7.pdf) |
+| [USB video camera (webcam, microscope or inspection camera; UVC)](camera/generic-usb-camera) | [community](camera/generic-usb-camera/card.yaml) | USB | [manual](https://docs.opencv.org/4.x/d8/dfe/classcv_1_1VideoCapture.html) |
 | [Basler industrial cameras (pylon)](camera/basler-camera) | [community](camera/basler-camera/card.yaml) | USB, LAN |  |
 | [Hamamatsu ORCA-Flash4.0 / ORCA-Quest scientific CMOS cameras (DCAM-API)](camera/hamamatsu-orca) | no card | USB, PCIe | [support](https://www.hamamatsu.com/us/en/product/cameras/software/driver-software/dcam-sdk4.html) |
 | [Nüvü Camēras HNü EMCCD cameras](camera/nuvu-hnu) | no card | LAN | [support](https://www.nuvucameras.com/products/hnu-512/) |

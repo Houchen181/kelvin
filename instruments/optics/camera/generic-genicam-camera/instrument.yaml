@@ -1,0 +1,24 @@
+schema: 1
+id: generic/genicam-camera
+maker: Any maker (GenICam)
+model: GenICam camera
+name: GenICam machine-vision camera (Teledyne FLIR, Allied Vision, IDS, The Imaging Source, Lucid and others)
+kind: camera
+interfaces: [usb, lan]
+control: library
+card: card.yaml
+manuals:
+  - title: GenICam Standard Features Naming Convention (SFNC) 2.7
+    url: https://www.emva.org/wp-content/uploads/GenICam_SFNC_v2_7.pdf
+    covers: The standard names and units of a camera's features (ExposureTime in µs, Gain in dB, Width, Height, AcquisitionMode, TriggerMode)
+    access: public
+links:
+  - title: EMVA GenICam downloads (the standard's documents)
+    url: https://www.emva.org/standards-technology/genicam/genicam-downloads/
+software:
+  - name: Harvesters (a GenICam consumer for Python, through the camera maker's GenTL producer)
+    kind: python-driver
+    ref: harvesters.core.Harvester
+    url: https://github.com/genicam/harvesters
+notes:
+  - USB3 Vision and GigE Vision cameras, reached through the GenTL producer (a .cti file) that the camera maker's SDK installs. Address genicam://<serial> (genicam:// for the first camera), with ?cti=<the .cti file> when the SDK doesn't list its producer in GENICAM_GENTL64_PATH. Close the maker's viewer first.
