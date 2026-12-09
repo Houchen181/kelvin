@@ -635,7 +635,7 @@
  "kelvin": {
   "cards_folder": "~/Kelvin/cards",
   "bundled": {
-   "version": "0.3.55",
+   "version": "0.3.57",
    "cards": [
     "ami/430",
     "andor/ccd",
@@ -1047,12 +1047,12 @@
    "control": "library",
    "identify": {
     "idn": "^Quantum Design,MultiVu",
-    "example": "Quantum Design,MultiVu,192.168.1.20:5000"
+    "example": "Quantum Design,MultiVu,192.168.1.20:27183"
    },
    "usb": [],
    "card": {
     "path": "instruments/cryogenics/cryostat/qd-multivu/card.yaml",
-    "sha256": "8b4b5e6e8051633115902abf3d9217b6b3296b41b858235f1c0de16314d44315",
+    "sha256": "fc2efb5aee5072425215b3e42ba63126753246b4a1830d26406e90c388d62134",
     "status": "community",
     "kelvin_file": "qd_multivu.yaml",
     "model": "Quantum Design PPMS / DynaCool / VersaLab / MPMS3 (MultiVu)"
@@ -12660,10 +12660,12 @@
     "example": "MODEL SP-2558  ok",
     "query": "MODEL"
    },
-   "usb": [],
+   "usb": [
+    "0647:0100"
+   ],
    "card": {
     "path": "instruments/optics/monochromator/princeton-spectrapro/card.yaml",
-    "sha256": "095a6a42611f5da4fcb02398b891757e133a0d5bb20a02765aa6bc42b792cd93",
+    "sha256": "da1fbf47d9ecd1fe2186ec7b58b2e4fa5b8e0f44b0cc7d9b29970b070b4d1929",
     "status": "community",
     "kelvin_file": "princeton_spectrapro.yaml",
     "model": "Princeton Instruments (Acton) SpectraPro monochromator / spectrograph (SP-2150i, SP-2300i, SP-2500i, SP-2750i)"

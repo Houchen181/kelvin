@@ -201,7 +201,7 @@ controls:
 kelvin:
   cards_folder: ~/Kelvin/cards
   bundled:
-    version: 0.3.55
+    version: 0.3.57
     cards:
       - ami/430
       - andor/ccd
